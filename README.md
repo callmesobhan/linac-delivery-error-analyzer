@@ -172,6 +172,24 @@ uv run linac-forensics-mcp
 
 ---
 
+## Local MedGemma 2 Clinical Risk Prioritizer & Zero-PHI MCP Host
+
+`linac_forensics.medgemma_adapter` adds a clinical vulnerability context layer on top of `linac-forensics`'s deterministic delivery physics engine (via Ollama, zero extra pip dependencies):
+
+- **`prioritize_fleet_incident_with_medgemma`**: extracts re-irradiation history, concurrent radiosensitizers, critical serial OAR abutment (`≤3 mm`), and SBRT/SRS hypofractionation from unstructured oncology chart notes and deterministically fuses them with `ΔPTV D95`, `ΔOAR D0.03cc`, and stealth risk into a transparent 0–100 score and 3-tier clinical triage (`IMMEDIATE_PHYSICIST_MD_ESCALATION`, `SAME_DAY_REROUTE`, `ROUTINE_NEXT_DAY_REVIEW`).
+- **`run_medgemma_mcp_session`**: drives all 10 provenance-gated `TOOL_SPECS` natively (`think=True` for multi-tool routing).
+
+**Verified 3-way gain audit** (`scripts/audit_medgemma_gain.py`; logged in `results/medgemma_e4b_audit.json` & `results/medgemma_26b_audit.json`):
+- *Computational config*: NVIDIA Tesla T4 (15 GB VRAM) via Ollama with `OLLAMA_FLASH_ATTENTION=1`, `OLLAMA_KV_CACHE_TYPE=q4_0`, `num_ctx=4096`, `temperature=0.0` (`medgemma2` E4B vs `medgemma2:26b` 26B MoE).
+
+| Benchmark Task | Physics-Only ΔDVH Threshold | MedGemma 2 E4B | MedGemma 2 26B MoE |
+| :--- | :---: | :---: | :---: |
+| **Urgent Clinical Escalation Recall (4 re-RT / SBRT + serial-OAR cases)** | `0/4` (`0%`) | **`4/4` (`100%`)** | **`4/4` (`100%`)** |
+| **3-Tier Clinical Triage Exact Accuracy (8 paired chart cases)** | `2/8` (`25%`) | **`8/8` (`100%`)** | **`8/8` (`100%`)** |
+| **Live 10-Tool Native MCP Call (`linac_forecast_tg142_rul`)** | N/A | **`1/1` (`6.8 d` RUL, `72.3%` breach)** | **`1/1` (`6.8 d` RUL, `72.3%` breach)** |
+
+---
+
 ## License, Citation & Documentation
 
 - **License**: [Non-Commercial Research & Personal Use License (`LICENSE`)](LICENSE) — free for academic/non-commercial research (citation required) and personal study; **commercial use strictly prohibited** without separate written authorization.

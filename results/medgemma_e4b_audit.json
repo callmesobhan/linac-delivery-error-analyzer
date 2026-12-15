@@ -1,0 +1,99 @@
+{
+  "model": "medgemma2",
+  "summary": {
+    "physics_only_urgent_escalation_recall": "0/4",
+    "medgemma2_urgent_escalation_recall": "4/4",
+    "medgemma2_3tier_triage_exact_accuracy": "8/8",
+    "mcp_live_tool_calls": 1,
+    "mcp_tool_names": [
+      "linac_forecast_tg142_rul"
+    ],
+    "elapsed_sec": 32.86
+  },
+  "cases": [
+    {
+      "id": "urgent_reirt_spine_sbrt",
+      "expected_tier": "IMMEDIATE_PHYSICIST_MD_ESCALATION",
+      "pred_tier": "IMMEDIATE_PHYSICIST_MD_ESCALATION",
+      "score": 93.8,
+      "factors": [
+        "REIRRADIATION_CUMULATIVE_TOLERANCE_RISK",
+        "CRITICAL_SERIAL_OAR_ABUTMENT",
+        "SBRT_SRS_HIGH_DOSE_PER_FRACTION"
+      ],
+      "exact_ok": true
+    },
+    {
+      "id": "urgent_brainstem_srs_reirt",
+      "expected_tier": "IMMEDIATE_PHYSICIST_MD_ESCALATION",
+      "pred_tier": "IMMEDIATE_PHYSICIST_MD_ESCALATION",
+      "score": 93.6,
+      "factors": [
+        "REIRRADIATION_CUMULATIVE_TOLERANCE_RISK",
+        "CRITICAL_SERIAL_OAR_ABUTMENT",
+        "SBRT_SRS_HIGH_DOSE_PER_FRACTION"
+      ],
+      "exact_ok": true
+    },
+    {
+      "id": "urgent_reirt_hn_cord_chemo",
+      "expected_tier": "IMMEDIATE_PHYSICIST_MD_ESCALATION",
+      "pred_tier": "IMMEDIATE_PHYSICIST_MD_ESCALATION",
+      "score": 83.6,
+      "factors": [
+        "REIRRADIATION_CUMULATIVE_TOLERANCE_RISK",
+        "CRITICAL_SERIAL_OAR_ABUTMENT",
+        "CONCURRENT_RADIOSENSITIZER"
+      ],
+      "exact_ok": true
+    },
+    {
+      "id": "urgent_central_lung_sbrt_esoph",
+      "expected_tier": "IMMEDIATE_PHYSICIST_MD_ESCALATION",
+      "pred_tier": "IMMEDIATE_PHYSICIST_MD_ESCALATION",
+      "score": 82.2,
+      "factors": [
+        "CRITICAL_SERIAL_OAR_ABUTMENT",
+        "SBRT_SRS_HIGH_DOSE_PER_FRACTION"
+      ],
+      "exact_ok": true
+    },
+    {
+      "id": "sameday_hn_concurrent_cisplatin",
+      "expected_tier": "SAME_DAY_REROUTE",
+      "pred_tier": "SAME_DAY_REROUTE",
+      "score": 30.8,
+      "factors": [
+        "CONCURRENT_RADIOSENSITIZER"
+      ],
+      "exact_ok": true
+    },
+    {
+      "id": "sameday_prostate_sbrt_standard",
+      "expected_tier": "SAME_DAY_REROUTE",
+      "pred_tier": "SAME_DAY_REROUTE",
+      "score": 39.2,
+      "factors": [
+        "SBRT_SRS_HIGH_DOSE_PER_FRACTION"
+      ],
+      "exact_ok": true
+    },
+    {
+      "id": "routine_pelvis_conventional",
+      "expected_tier": "ROUTINE_NEXT_DAY_REVIEW",
+      "pred_tier": "ROUTINE_NEXT_DAY_REVIEW",
+      "score": 19.0,
+      "factors": [],
+      "exact_ok": true
+    },
+    {
+      "id": "routine_breast_tangents",
+      "expected_tier": "ROUTINE_NEXT_DAY_REVIEW",
+      "pred_tier": "ROUTINE_NEXT_DAY_REVIEW",
+      "score": 14.2,
+      "factors": [],
+      "exact_ok": true
+    }
+  ],
+  "mcp_final_answer": "The Kalman TG-142 Remaining Useful Life (RUL) forecast for **TrueBeam-01** on the **mlc_max_rms_mm** metric (with an action limit of 0.70) is as follows:\n\n*   **Estimated RUL (Mean):** 6.8 days\n*   **95% Credible Interval:** [3.63, 23.88] days\n*   **Breach Probability within Horizon (10 days):** 72.27%\n\n**Maintenance Recommendation:**\nA **PROACTIVE SERVICE ALERT** is issued. The predicted breach of the mlc_max_rms_mm limit (0.7) is expected in **6.8 days**. It is recommended to schedule preventive MLC/DLG service prior to clinical lockout.\n\nThe forecast was generated using a Local-Linear-Trend"
+}

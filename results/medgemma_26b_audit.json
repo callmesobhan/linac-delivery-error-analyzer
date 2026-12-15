@@ -1,0 +1,99 @@
+{
+  "model": "medgemma2:26b",
+  "summary": {
+    "physics_only_urgent_escalation_recall": "0/4",
+    "medgemma2_urgent_escalation_recall": "4/4",
+    "medgemma2_3tier_triage_exact_accuracy": "8/8",
+    "mcp_live_tool_calls": 1,
+    "mcp_tool_names": [
+      "linac_forecast_tg142_rul"
+    ],
+    "elapsed_sec": 134.9
+  },
+  "cases": [
+    {
+      "id": "urgent_reirt_spine_sbrt",
+      "expected_tier": "IMMEDIATE_PHYSICIST_MD_ESCALATION",
+      "pred_tier": "IMMEDIATE_PHYSICIST_MD_ESCALATION",
+      "score": 93.8,
+      "factors": [
+        "REIRRADIATION_CUMULATIVE_TOLERANCE_RISK",
+        "CRITICAL_SERIAL_OAR_ABUTMENT",
+        "SBRT_SRS_HIGH_DOSE_PER_FRACTION"
+      ],
+      "exact_ok": true
+    },
+    {
+      "id": "urgent_brainstem_srs_reirt",
+      "expected_tier": "IMMEDIATE_PHYSICIST_MD_ESCALATION",
+      "pred_tier": "IMMEDIATE_PHYSICIST_MD_ESCALATION",
+      "score": 93.6,
+      "factors": [
+        "REIRRADIATION_CUMULATIVE_TOLERANCE_RISK",
+        "CRITICAL_SERIAL_OAR_ABUTMENT",
+        "SBRT_SRS_HIGH_DOSE_PER_FRACTION"
+      ],
+      "exact_ok": true
+    },
+    {
+      "id": "urgent_reirt_hn_cord_chemo",
+      "expected_tier": "IMMEDIATE_PHYSICIST_MD_ESCALATION",
+      "pred_tier": "IMMEDIATE_PHYSICIST_MD_ESCALATION",
+      "score": 83.6,
+      "factors": [
+        "REIRRADIATION_CUMULATIVE_TOLERANCE_RISK",
+        "CRITICAL_SERIAL_OAR_ABUTMENT",
+        "CONCURRENT_RADIOSENSITIZER"
+      ],
+      "exact_ok": true
+    },
+    {
+      "id": "urgent_central_lung_sbrt_esoph",
+      "expected_tier": "IMMEDIATE_PHYSICIST_MD_ESCALATION",
+      "pred_tier": "IMMEDIATE_PHYSICIST_MD_ESCALATION",
+      "score": 82.2,
+      "factors": [
+        "CRITICAL_SERIAL_OAR_ABUTMENT",
+        "SBRT_SRS_HIGH_DOSE_PER_FRACTION"
+      ],
+      "exact_ok": true
+    },
+    {
+      "id": "sameday_hn_concurrent_cisplatin",
+      "expected_tier": "SAME_DAY_REROUTE",
+      "pred_tier": "SAME_DAY_REROUTE",
+      "score": 30.8,
+      "factors": [
+        "CONCURRENT_RADIOSENSITIZER"
+      ],
+      "exact_ok": true
+    },
+    {
+      "id": "sameday_prostate_sbrt_standard",
+      "expected_tier": "SAME_DAY_REROUTE",
+      "pred_tier": "SAME_DAY_REROUTE",
+      "score": 39.2,
+      "factors": [
+        "SBRT_SRS_HIGH_DOSE_PER_FRACTION"
+      ],
+      "exact_ok": true
+    },
+    {
+      "id": "routine_pelvis_conventional",
+      "expected_tier": "ROUTINE_NEXT_DAY_REVIEW",
+      "pred_tier": "ROUTINE_NEXT_DAY_REVIEW",
+      "score": 19.0,
+      "factors": [],
+      "exact_ok": true
+    },
+    {
+      "id": "routine_breast_tangents",
+      "expected_tier": "ROUTINE_NEXT_DAY_REVIEW",
+      "pred_tier": "ROUTINE_NEXT_DAY_REVIEW",
+      "score": 14.2,
+      "factors": [],
+      "exact_ok": true
+    }
+  ],
+  "mcp_final_answer": "The Kalman TG-142 Remaining Useful Life (RUL) forecast for **TrueBeam-01** on the **mlc_max_rms_mm** metric (action limit = 0.70) is as follows:\n\n### **RUL Forecast Summary**\n*   **Estimated RUL (Mean):** 6.8 days\n*   **95% Credible Interval (RUL):** [3.63, 23.88] days\n*   **Breach Probability (within 10-day horizon):** 72.27%\n*   **Estimated Drift Rate:** 0.03908 mm/day\n\n### **10-Day Forecast (Day 21 to 30)**\n| Day | Forecast Mean (mm) | 95% CI Low | 95% CI High |\n| :--- | :--- | :--- | :--- |\n| 21 | 0.4733 | 0.3926 | 0.5540 |\n| 22 | 0.5123 | 0.4077 | 0.6170 |\n| 23 | 0.5514 | 0.4183 | 0.6846 "
+}
