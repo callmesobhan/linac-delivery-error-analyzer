@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Non-Commercial Research & Personal Use Only. Any academic or research use MUST cite linac-forensics using the metadata below."
+message: "Non-Commercial Research & Personal Use Only. Any academic or research use MUST cite linac-delivery-error-analyzer using the metadata below."
 title: "linac-delivery-error-analyzer: Closed-Loop Linac Telemetry, Three-Way EPID, Perturbative 3D Delivery-Forensics & Inverse Tolerance Robustness Engine"
 version: 0.3.0
 date-released: "2026-11-24"

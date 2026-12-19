@@ -14,13 +14,13 @@
 > This software is licensed exclusively for **non-commercial academic/scientific research (with mandatory citation of `CITATION.cff`)** and **personal non-commercial study**. **Commercial use is strictly prohibited** without prior written authorization — see [LICENSE](LICENSE).
 >
 > **Research Software — NOT A MEDICAL DEVICE.**
-> `linac-forensics` has **not** been cleared or approved by the FDA, EU MDR/CE, or any regulatory authority and must **never** be used for clinical patient QA sign-off, treatment decisions, or linear accelerator calibration.
+> `linac-delivery-error-analyzer` has **not** been cleared or approved by the FDA, EU MDR/CE, or any regulatory authority and must **never** be used for clinical patient QA sign-off, treatment decisions, or linear accelerator calibration.
 
 ---
 
-## What Makes `linac-forensics` Unmatched — Even Against Paid Clinical QA Platforms
+## What Makes `linac-delivery-error-analyzer` Unmatched — Even Against Paid Clinical QA Platforms
 
-Commercial clinical QA suites (Mobius3D/FX, SunCHECK/PerFRACTION, LinacView, myQA) enforce **static, one-size-fits-all AAPM TG-142 machine tolerances** decoupled from **reactive patient QA**. `linac-forensics` unifies **AAPM TG-100 (risk-based QA)**, **TG-142 (machine tolerances)**, and **TG-218 (patient-specific QA)** into one closed inverse-physics loop:
+Commercial clinical QA suites (Mobius3D/FX, SunCHECK/PerFRACTION, LinacView, myQA) enforce **static, one-size-fits-all AAPM TG-142 machine tolerances** decoupled from **reactive patient QA**. `linac-delivery-error-analyzer` unifies **AAPM TG-100 (risk-based QA)**, **TG-142 (machine tolerances)**, and **TG-218 (patient-specific QA)** into one closed inverse-physics loop:
 
 - **Plan-Specific Inverse Mechanical Tolerance Budgeting & Adversarial Delivery Robustness Certificates (v0.3.0)**:
   - Inverts the heterogeneity-aware 3D perturbative dose Jacobian on real patient CT anatomy (**OpenKBP `pt_1–pt_3`**) to compute each plan's exact **maximum safe mechanical tolerances** (`|ΔDLG|`, `τ_MLC`, `β_stiction`, `R_sag`, `|ΔMU|`) — proving why high-modulation H&N SIB (`|ΔDLG| ≤ 0.21 mm`) and Spine SBRT (`≤ 0.17 mm`) breach clinical limits on linacs **still passing static TG-142** (`0.50 mm`).
@@ -174,7 +174,7 @@ uv run linac-forensics-mcp
 
 ## Local MedGemma 2 Clinical Risk Prioritizer & Zero-PHI MCP Host
 
-`linac_forensics.medgemma_adapter` adds a clinical vulnerability context layer on top of `linac-forensics`'s deterministic delivery physics engine (via Ollama, zero extra pip dependencies):
+`linac_forensics.medgemma_adapter` adds a clinical vulnerability context layer on top of `linac-delivery-error-analyzer`'s deterministic delivery physics engine (via Ollama, zero extra pip dependencies):
 
 - **`prioritize_fleet_incident_with_medgemma`**: extracts re-irradiation history, concurrent radiosensitizers, critical serial OAR abutment (`≤3 mm`), and SBRT/SRS hypofractionation from unstructured oncology chart notes and deterministically fuses them with `ΔPTV D95`, `ΔOAR D0.03cc`, and stealth risk into a transparent 0–100 score and 3-tier clinical triage (`IMMEDIATE_PHYSICIST_MD_ESCALATION`, `SAME_DAY_REROUTE`, `ROUTINE_NEXT_DAY_REVIEW`).
 - **`run_medgemma_mcp_session`**: drives all 10 provenance-gated `TOOL_SPECS` natively (`think=True` for multi-tool routing).
@@ -193,7 +193,7 @@ uv run linac-forensics-mcp
 ## License, Citation & Documentation
 
 - **License**: [Non-Commercial Research & Personal Use License (`LICENSE`)](LICENSE) — free for academic/non-commercial research (citation required) and personal study; **commercial use strictly prohibited** without separate written authorization.
-- **Citation**: If you use `linac-forensics` in any paper, preprint, thesis, or benchmark, you **must** cite it using [CITATION.cff](CITATION.cff).
+- **Citation**: If you use `linac-delivery-error-analyzer` in any paper, preprint, thesis, or benchmark, you **must** cite it using [CITATION.cff](CITATION.cff).
 - **Documentation**: [Engine Specification](docs/ENGINE_SPECIFICATION.md) · [Independent Audit Report](docs/AUDIT_REPORT.md) · [Data Sources & BibTeX](DATA_SOURCES_AND_CITATIONS.md) · [OpenKBP Attribution](data/openkbp/ATTRIBUTION.md)
 
 ### Key Scientific References
